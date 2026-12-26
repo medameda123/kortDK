@@ -913,19 +913,20 @@
 .head{border:1.5px solid #b42332!important;}
 #brandLogo{width:112px!important;}
 
-/* KortDK: Kommune-titlen matcher den valgte postnummerkortfarve; zoomknapperne er lidt større og højere. */
+
+/* Final override: Kommune title visually matches a selected postcode card. */
 #municipalityPanel #municipalityTitle{
+  display:block!important;
+  padding:12px 13px!important;
+  margin:0 0 9px!important;
   background:var(--soft)!important;
   color:#b42332!important;
   border:1.5px solid #b42332!important;
-  border-left:1.5px solid #b42332!important;
-  border-radius:10px!important;
+  border-radius:12px!important;
+  font-weight:800!important;
 }
 :root[data-theme="dark"] #municipalityPanel #municipalityTitle{
   background:var(--soft)!important;
   color:#ff7180!important;
   border-color:#ff7180!important;
 }
-#map .kortdk-anchored-zoom{margin-bottom:32px!important;}
-#map .kortdk-anchored-zoom a{width:48px!important;height:48px!important;line-height:48px!important;font-size:29px!important;font-weight:700!important;}
-#map .leaflet-control-attribution a{pointer-events:none!important;cursor:default!important;text-decoration:none!important;}

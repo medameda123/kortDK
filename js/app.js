@@ -173,7 +173,11 @@ document.addEventListener('click',e=>{if(!e.target.closest('.search')&&!e.target
 const denmarkBounds=L.latLngBounds([54.45,7.75],[58.15,15.35]);
 const mainlandBounds=L.latLngBounds([54.55,7.85],[57.85,12.85]);
 const map=L.map('map',{scrollWheelZoom:false,maxBounds:mainlandBounds,maxBoundsViscosity:1,zoomControl:false}).fitBounds(mainlandBounds.pad(-0.055),{padding:[0,0],maxZoom:10});
-L.control.zoom({position:'bottomright'}).addTo(map);map.getContainer().style.background='var(--map-water)';setTimeout(()=>map.invalidateSize(),150);
+let zoomAnchor=map.getCenter();
+map.on('click',e=>{zoomAnchor=e.latlng;});
+const anchoredZoom=L.control({position:'bottomright'});
+anchoredZoom.onAdd=function(){const box=L.DomUtil.create('div','leaflet-control-zoom leaflet-bar kortdk-anchored-zoom');const plus=L.DomUtil.create('a','',box);plus.href='#';plus.setAttribute('role','button');plus.setAttribute('aria-label','Zoom ind omkring valgt punkt');plus.title='Zoom ind';plus.textContent='+';const minus=L.DomUtil.create('a','',box);minus.href='#';minus.setAttribute('role','button');minus.setAttribute('aria-label','Zoom ud omkring valgt punkt');minus.title='Zoom ud';minus.textContent='−';L.DomEvent.disableClickPropagation(box);L.DomEvent.on(plus,'click',e=>{L.DomEvent.preventDefault(e);map.setZoomAround(zoomAnchor,Math.min(map.getZoom()+1,map.getMaxZoom()));});L.DomEvent.on(minus,'click',e=>{L.DomEvent.preventDefault(e);map.setZoomAround(zoomAnchor,Math.max(map.getZoom()-1,map.getMinZoom()));});return box;};
+anchoredZoom.addTo(map);map.getContainer().style.background='var(--map-water)';setTimeout(()=>map.invalidateSize(),150);
 let selected=null;const markers=new Map();
 
 // Kommunegrænserne bruges også til at farve den valgte region.
@@ -410,6 +414,7 @@ async function loadAdministrativeLayers(){
           const pageScrollY=window.scrollY;
           if(e&&e.originalEvent){L.DomEvent.preventDefault(e.originalEvent);L.DomEvent.stopPropagation(e.originalEvent);}
           const match=representativePostcodeForMunicipality(name);
+          const clickedCenter=layer.getBounds&&layer.getBounds().getCenter();if(clickedCenter)zoomAnchor=clickedCenter;
           if(match){
             document.getElementById('q').value=match.zip;
             // Haritadan seçilen kommune için ilgili posta kodlarını arama alanının
@@ -449,6 +454,7 @@ async function loadAdministrativeLayers(){
           const pageScrollY=window.scrollY;
           if(e && e.originalEvent){L.DomEvent.preventDefault(e.originalEvent);L.DomEvent.stopPropagation(e.originalEvent);}
           if(layer.bringToFront)layer.bringToFront();
+          const clickedCenter=layer.getBounds&&layer.getBounds().getCenter();if(clickedCenter)zoomAnchor=clickedCenter;
           // Yakınlaştırılmış haritada küçük posta kodu alanına dokununca
           // aynı posta koduna ait mevcut uygulama kaydını seç.
           const zip=String(feature&&feature.properties&&feature.properties.postnr||'');
@@ -511,6 +517,7 @@ function updateMapMarker(p,preserveMapView=false){
   markers.clear();
   if(!Number.isFinite(Number(p.lat))||!Number.isFinite(Number(p.lon)))return;
   const point=L.latLng(Number(p.lat),Number(p.lon));
+  zoomAnchor=point;
   const isBornholm=String(p.zip||'').startsWith('37')||/bornholm/i.test(p.kommune||'');
   focusBornholmIfNeeded(p);
   const marker=L.marker(point,{icon:markerIcon}).addTo(map);
@@ -1211,7 +1218,7 @@ async function search(){
       }catch(e){console.warn('Tilknyttede lokaliteter kunne ikke hentes:',e);}
     }
     currentItems=displayMatches;
-    document.getElementById('listHint').textContent=displayMatches.length+' steder/postnumre fundet. Tryk på et resultat for at vise det på kortet.';
+    document.getElementById('listHint').textContent=displayMatches.length+' steder/postnumre fundet. Tryk på et resultat for at vise det på kortet. Der vises højst 10 forslag.';
     renderRows(displayMatches);
     // Byen og tilknyttede lokaliteter vises OVER kortet.
     // Keep the results list after the map and Kommune section.
@@ -1299,7 +1306,7 @@ async function search(){
         document.getElementById('smallPlaceNote').style.display='none';
         showSmallPlaceListUnderSearch();
         document.getElementById('listPanel').style.display='block';refreshBackToTopVisibility();
-        document.getElementById('listHint').textContent='Flere steder fundet. Vælg det rigtige sted på listen for at se det på kortet.';
+        document.getElementById('listHint').textContent='Flere steder fundet. Vælg det rigtige sted på listen for at se det på kortet. Der vises højst 10 forslag.';
         // Keep the results list after the map and Kommune section.
       }
       return;
@@ -1377,7 +1384,10 @@ document.getElementById('findMyPostcode').addEventListener('click',findMyPostcod
 document.getElementById('search').addEventListener('click',search);
 document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
 document.getElementById('all').addEventListener('click',()=>{
-  allMode=!allMode;if(allMode)allSortMode='number';currentItems=allMode?places:[];selected=null;document.getElementById('municipalityPanel').hidden=true;document.getElementById('municipalityPanel').style.display='none';updateMapLayers();if(mapInfoControl)mapInfoControl.update(null);
+  allMode=!allMode;if(allMode)allSortMode='number';currentItems=allMode?places:[];
+  // Denne knap styrer kun den landsdækkende postnummerliste. Kommune-panelet
+  // og dets egne postnumre forbliver uafhængige og urørte.
+  if(allMode){updateMapLayers();if(mapInfoControl)mapInfoControl.update(selected); }
   // The list panel stays after the Kommune section in the document order.
   const listPanel=document.getElementById('listPanel');
   listPanel.style.display=allMode?'block':'none';

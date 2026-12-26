@@ -591,9 +591,7 @@ function renderMunicipality(p,forceShow=false){
   const rows=document.getElementById('municipalityRows');
   rows.innerHTML='';
   document.getElementById('municipalityTitle').textContent=(isCopenhagen?'København':name);
-  document.getElementById('municipalityNote').textContent=isFrederiksberg
-    ? 'Vælg et postnummer nedenfor for at se området på kortet.'
-    : 'Postnumrene vises under de tre postdistrikter. Tryk på et distrikt for at se de tilhørende gader og lokalområder.';
+  document.getElementById('municipalityNote').textContent='Nedenfor kan du se kommunens postnumre og tilhørende byområder.';
 
   const appendDistrictGroup=(city, entries)=>{
     entries=(entries||[]).filter(Boolean);
@@ -1239,7 +1237,7 @@ async function search(){
     select(representative);
     document.getElementById('q').value=v;
     document.getElementById('municipalityTitle').textContent=municipalityName;
-    document.getElementById('municipalityNote').textContent=`${municipalityMatches.length} postnumre i denne kommune. Vælg et postnummer for at se det på kortet.`;
+    document.getElementById('municipalityNote').textContent='Nedenfor kan du se kommunens postnumre og tilhørende byområder.';
     document.getElementById('municipalityPanel').hidden=false;
     document.getElementById('municipalityPanel').style.display='block';
     return;

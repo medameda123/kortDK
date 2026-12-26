@@ -860,3 +860,34 @@
 .kortdk-footer .footer-logo{display:block;width:42px;height:auto;max-height:24px;object-fit:contain;justify-self:end;margin:0}
 @media(max-width:390px){.kortdk-footer{column-gap:5px;font-size:10px;padding-left:0;padding-right:0}.kortdk-footer .footer-logo{width:34px}}
 @media(max-width:340px){.kortdk-footer{font-size:9px;column-gap:3px}.kortdk-footer .footer-logo{width:30px}}
+
+
+/* KortDK afsluttende mobiltilpasning: tydelig Kommune-titel, ens grupper og footer. */
+#municipalityPanel #municipalityTitle{
+  display:block!important;margin:0 0 12px!important;padding:12px 14px!important;
+  border:1px solid #8f1b29!important;border-left:6px solid #8f1b29!important;
+  border-radius:9px!important;background:#b42332!important;color:#fff!important;
+  font-size:17px!important;font-weight:800!important;line-height:1.25;
+  box-shadow:0 2px 7px rgba(20,35,55,.16);
+}
+#municipalityPanel #municipalityNote{margin:0 0 10px!important;}
+.kommune-list-group{grid-column:1/-1;display:grid;grid-template-columns:1fr;gap:7px;min-width:0;margin:0 0 7px;}
+.kommune-list-group>.kommune-heading{margin:4px 0 0;}
+.kommune-list-group>.kommune-list-item{width:100%;min-width:0;}
+.kortdk-footer{
+  display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;
+  column-gap:clamp(10px,3vw,18px);row-gap:0;padding:13px 10px 15px;margin-top:14px;
+  border:1.5px solid #b42332;border-radius:12px;font-size:10px;
+}
+.kortdk-footer a{font-size:10px;font-weight:650;letter-spacing:.01em;}
+.kortdk-footer .footer-logo{width:50px;max-height:30px;}
+@media(max-width:390px){
+  .kortdk-footer{column-gap:9px;padding:12px 7px;font-size:9px;}
+  .kortdk-footer a{font-size:9px;}
+  .kortdk-footer .footer-logo{width:44px;max-height:27px;}
+}
+@media(max-width:340px){
+  .kortdk-footer{column-gap:6px;padding-left:5px;padding-right:5px;}
+  .kortdk-footer a{font-size:8px;}
+  .kortdk-footer .footer-logo{width:38px;}
+}

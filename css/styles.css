@@ -891,3 +891,19 @@
   .kortdk-footer a{font-size:8px;}
   .kortdk-footer .footer-logo{width:38px;}
 }
+
+
+/* KortDK son düzeltme: kırmızı çerçeve üst logo kartında; footer bağlantıları sade ve aralıklı. */
+.head{border:1.5px solid #b42332!important;}
+.kortdk-footer{
+  border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;
+  grid-template-columns:max-content max-content minmax(0,1fr) max-content!important;
+  column-gap:16px!important;padding:13px 2px 15px!important;
+}
+.kortdk-footer a{font-size:9px!important;}
+.kortdk-footer a:nth-of-type(3){justify-self:end!important;}
+@media(max-width:390px){
+  .kortdk-footer{column-gap:11px!important;padding-left:1px!important;padding-right:1px!important;}
+  .kortdk-footer a{font-size:8.5px!important;}
+}
+@media(max-width:340px){.kortdk-footer{column-gap:7px!important;}.kortdk-footer a{font-size:8px!important;}}

@@ -852,3 +852,9 @@
 .municipality h3{background:transparent!important;color:var(--text)!important;border:0!important}
 #result #clear{border:1px solid #b42332!important}
 .top-info-bar{background:#a83b68!important;color:#fff!important}
+
+/* KortDK footer: links in one horizontal row, logo at far right. */
+.kortdk-footer{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 4px 22px;margin-top:12px;border-top:1px solid var(--line);font-size:12px}
+.kortdk-footer a{color:var(--soft-text);font-weight:700;text-decoration:none;white-space:nowrap}
+.kortdk-footer .footer-logo{display:block;width:48px;height:auto;max-height:24px;object-fit:contain;margin-left:auto}
+@media(max-width:430px){.kortdk-footer{gap:9px;font-size:11px}.kortdk-footer .footer-logo{width:38px}.kortdk-footer a{white-space:normal}}

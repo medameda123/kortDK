@@ -819,23 +819,26 @@ function renderRows(items){
       kommunes.get(kommune).push(p);
     });
     [...kommunes.keys()].sort((a,b)=>a.localeCompare(b,'da',{sensitivity:'base'})).forEach(kommune=>{
+      const group=document.createElement('section');
+      group.className='kommune-list-group';
       const heading=document.createElement('div');
       heading.className='kommune-heading';
       heading.textContent=kommune+' Kommune';
-      rows.appendChild(heading);
+      group.appendChild(heading);
       const kommuneItems=kommunes.get(kommune).slice().sort((a,b)=>Number(a.zip)-Number(b.zip));
       kommuneItems.forEach(p=>{
         const button=document.createElement('button');
         button.type='button';
-        button.className='item'+(selected&&selected.zip===p.zip?' selected':'');
+        button.className='item kommune-list-item'+(selected&&selected.zip===p.zip?' selected':'');
         const label=document.createElement('span');
         const zip=document.createElement('b');zip.textContent=p.zip;
         const city=document.createElement('span');city.className='city-name';city.textContent=p.city;
         label.append(zip,city);
         button.append(label,regionInfo(p));
         button.addEventListener('click',()=>{document.getElementById('q').value=p.zip;select(p);});
-        rows.appendChild(button);
+        group.appendChild(button);
       });
+      rows.appendChild(group);
     });
     document.getElementById('count').textContent=`${items.length} postnumre · sorteret efter kommune`;
     document.getElementById('listTitle').textContent='Alle postnumre';

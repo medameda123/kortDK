@@ -893,16 +893,22 @@
 }
 
 
-/* KortDK: Kommune-titlen skal være en tynd rød kontur, ikke en rød bjælke. */
+/* KortDK samlede brugerrettelser: Kommune-overskrift, København-grupper, logo og footer. */
 #municipalityPanel #municipalityTitle{
-  display:inline-block!important; width:auto!important; max-width:100%!important;
-  margin:0 0 10px!important; padding:6px 11px!important;
-  border:1px solid #b42332!important; border-left:1px solid #b42332!important;
-  border-radius:6px!important; background:var(--panel)!important;
-  color:#b42332!important; font-size:16px!important; font-weight:800!important;
-  line-height:1.25!important; box-shadow:none!important;
+  display:block!important;margin:0 0 12px!important;padding:11px 13px!important;
+  border:1.5px solid #b42332!important;border-left:1.5px solid #b42332!important;
+  border-radius:9px!important;background:var(--field)!important;color:#b42332!important;
+  font-size:17px!important;font-weight:800!important;line-height:1.25;box-shadow:none!important;
 }
-#municipalityPanel #municipalityNote{margin:0 0 10px!important;}
-:root[data-theme="dark"] #municipalityPanel #municipalityTitle{
-  background:var(--panel)!important; color:#ff6677!important; border-color:#ff6677!important;
-}
+:root[data-theme="dark"] #municipalityPanel #municipalityTitle{background:var(--field)!important;color:#ff7180!important;border-color:#ff7180!important;}
+#municipalityPanel .kommune-range-group{grid-column:1/-1;width:100%;}
+#municipalityPanel .kommune-range-toggle{width:100%;min-height:74px;display:flex;align-items:center;gap:8px;padding:10px 9px;}
+#municipalityPanel .kommune-range-toggle>span:first-child{min-width:0;flex:1;overflow-wrap:anywhere;}
+#municipalityPanel .kommune-range-toggle .range-arrow{flex:0 0 30px;width:30px;height:30px;}
+#municipalityPanel .kommune-range-group .range-details{margin-left:0;grid-template-columns:1fr;}
+.kortdk-footer{column-gap:clamp(12px,3.8vw,22px)!important;border-color:var(--line)!important;}
+.kortdk-footer a:first-child{margin-right:5px;}
+@media(max-width:390px){.kortdk-footer{column-gap:11px!important}.kortdk-footer a:first-child{margin-right:4px;}}
+@media(max-width:340px){.kortdk-footer{column-gap:8px!important}.kortdk-footer a:first-child{margin-right:2px;}}
+.head{border:1.5px solid #b42332!important;}
+#brandLogo{width:112px!important;}

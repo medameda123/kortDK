@@ -826,15 +826,43 @@ function renderRows(items){
       heading.textContent=kommune+' Kommune';
       group.appendChild(heading);
       const kommuneItems=kommunes.get(kommune).slice().sort((a,b)=>Number(a.zip)-Number(b.zip));
+      const specialCities=new Set(['København K','København V','Frederiksberg C']);
+      const handled=new Set();
       kommuneItems.forEach(p=>{
-        const button=document.createElement('button');
-        button.type='button';
+        if(specialCities.has(p.city)){
+          if(handled.has(p.city))return;
+          handled.add(p.city);
+          const cityItems=kommuneItems.filter(item=>item.city===p.city);
+          const streetEntries=copenhagenStreetLists[p.city]||[];
+          const firstZip=streetEntries.length?streetEntries[0].zip:cityItems[0].zip;
+          const lastZip=streetEntries.length?streetEntries[streetEntries.length-1].zip:cityItems[cityItems.length-1].zip;
+          const range=document.createElement('div');range.className='range-group kommune-range-group';
+          const header=document.createElement('button');header.type='button';header.className='item copenhagen-range range-toggle kommune-range-toggle';header.setAttribute('aria-expanded','false');
+          const label=document.createElement('span');const zip=document.createElement('b');zip.textContent=firstZip+'–'+lastZip;
+          const city=document.createElement('span');city.className='city-name';city.textContent=' '+p.city;
+          const more=document.createElement('span');more.className='range-more';more.textContent='...';label.append(zip,city,more);
+          const arrow=document.createElement('span');arrow.className='range-arrow';arrow.textContent='⌄';
+          header.append(label,arrow,regionInfo(p));
+          const details=document.createElement('div');details.className='range-details';
+          if(streetEntries.length){streetEntries.forEach(street=>{
+            const detail=document.createElement('button');detail.type='button';detail.className='item';
+            const detailLabel=document.createElement('span');const detailZip=document.createElement('b');detailZip.textContent=street.zip;
+            detailLabel.append(detailZip,document.createTextNode(' '+street.street));
+            if(street.company){const company=document.createElement('small');company.textContent=street.company;detailLabel.appendChild(company);}
+            const first=street.zip.split(/[–-]/)[0].trim();const found=places.find(x=>x.zip===first&&x.city===p.city);
+            detail.append(detailLabel);if(found)detail.append(regionInfo(found));
+            detail.addEventListener('click',()=>{if(found){document.getElementById('q').value=first;select(found);}});
+            details.appendChild(detail);
+          });}else{cityItems.forEach(item=>{const detail=document.createElement('button');detail.type='button';detail.className='item';const detailLabel=document.createElement('span');const detailZip=document.createElement('b');detailZip.textContent=item.zip;const detailCity=document.createElement('span');detailCity.className='city-name';detailCity.textContent=item.city;detailLabel.append(detailZip,detailCity);detail.append(detailLabel,regionInfo(item));detail.addEventListener('click',()=>{document.getElementById('q').value=item.zip;select(item);});details.appendChild(detail);});}
+          const toggle=()=>{const open=details.classList.toggle('open');header.setAttribute('aria-expanded',open?'true':'false');};header.addEventListener('click',toggle);
+          range.append(header,details);group.appendChild(range);
+          return;
+        }
+        const button=document.createElement('button');button.type='button';
         button.className='item kommune-list-item'+(selected&&selected.zip===p.zip?' selected':'');
-        const label=document.createElement('span');
-        const zip=document.createElement('b');zip.textContent=p.zip;
+        const label=document.createElement('span');const zip=document.createElement('b');zip.textContent=p.zip;
         const city=document.createElement('span');city.className='city-name';city.textContent=p.city;
-        label.append(zip,city);
-        button.append(label,regionInfo(p));
+        label.append(zip,city);button.append(label,regionInfo(p));
         button.addEventListener('click',()=>{document.getElementById('q').value=p.zip;select(p);});
         group.appendChild(button);
       });

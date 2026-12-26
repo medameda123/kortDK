@@ -836,9 +836,9 @@
 .kortdk-location-marker__dot{display:block;width:14px;height:14px;border:3px solid #fff;border-radius:50%;background:#c8102e;box-shadow:0 1px 5px rgba(0,0,0,.42)}
 
 
-/* Kommune-panelet: overskrift og kommunevalg får fuld KortDK-rød flade. */
+/* Kommune-panelet: behold den eksisterende enkle overskrift uden rød bjælke. */
 #municipalityPanel{scroll-margin-top:14px;background:var(--panel);}
-#municipalityPanel #municipalityTitle{display:block;margin:0 0 9px;padding:10px 12px;border-radius:9px;background:#b42332;color:#fff!important;font-weight:800;}
+#municipalityPanel #municipalityTitle{display:block;margin:0 0 9px;padding:0;background:transparent!important;color:var(--text)!important;border:0!important;border-radius:0;font-weight:800;}
 #municipalityPanel .range-toggle{background:#b42332!important;border:1px solid #8f1b29!important;color:#fff!important;box-shadow:0 2px 7px rgba(20,35,55,.16);}
 #municipalityPanel .range-toggle .city-name,
 #municipalityPanel .range-toggle b{color:#fff!important;}
@@ -853,8 +853,10 @@
 #result #clear{border:1px solid #b42332!important}
 .top-info-bar{background:#a83b68!important;color:#fff!important}
 
-/* KortDK footer: links in one horizontal row, logo at far right. */
-.kortdk-footer{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 4px 22px;margin-top:12px;border-top:1px solid var(--line);font-size:12px}
-.kortdk-footer a{color:var(--soft-text);font-weight:700;text-decoration:none;white-space:nowrap}
-.kortdk-footer .footer-logo{display:block;width:48px;height:auto;max-height:24px;object-fit:contain;margin-left:auto}
-@media(max-width:430px){.kortdk-footer{gap:9px;font-size:11px}.kortdk-footer .footer-logo{width:38px}.kortdk-footer a{white-space:normal}}
+/* KortDK footer: fire elementer i én vandret række på mobil og desktop. */
+.kortdk-footer{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;column-gap:clamp(5px,2vw,14px);row-gap:0;padding:16px 2px 22px;margin-top:12px;border-top:1px solid var(--line);font-size:12px}
+.kortdk-footer a{color:var(--soft-text);font-weight:700;text-decoration:none;white-space:nowrap;min-width:0}
+.kortdk-footer a:nth-of-type(3){justify-self:end}
+.kortdk-footer .footer-logo{display:block;width:42px;height:auto;max-height:24px;object-fit:contain;justify-self:end;margin:0}
+@media(max-width:390px){.kortdk-footer{column-gap:5px;font-size:10px;padding-left:0;padding-right:0}.kortdk-footer .footer-logo{width:34px}}
+@media(max-width:340px){.kortdk-footer{font-size:9px;column-gap:3px}.kortdk-footer .footer-logo{width:30px}}

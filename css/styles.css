@@ -919,6 +919,7 @@
   color:#b42332!important;
   border:1.5px solid #b42332!important;
   border-left:1.5px solid #b42332!important;
+  border-radius:10px!important;
 }
 :root[data-theme="dark"] #municipalityPanel #municipalityTitle{
   background:var(--soft)!important;

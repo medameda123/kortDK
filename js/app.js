@@ -590,7 +590,7 @@ function renderMunicipality(p,forceShow=false){
 
   const rows=document.getElementById('municipalityRows');
   rows.innerHTML='';
-  document.getElementById('municipalityTitle').textContent=(isCopenhagen?'København':name);
+  document.getElementById('municipalityTitle').textContent=(isCopenhagen?'København':name)+' Kommune';
   document.getElementById('municipalityNote').textContent='Nedenfor kan du se kommunens postnumre og tilhørende byområder.';
 
   const appendDistrictGroup=(city, entries)=>{
